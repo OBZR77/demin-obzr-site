@@ -115,8 +115,12 @@ window.SZ_TASKS = [
                 "href": "bzh-k-uroku.html"
             },
             {
-                "label": "Роспотребнадзор — материалы о здоровом образе жизни",
-                "href": "https://www.rospotrebnadzor.ru/"
+                "label": "Роспотребнадзор: рекомендации по формированию здорового образа жизни для подростков",
+                "href": "https://zpp.rospotrebnadzor.ru/news/regional/572997"
+            },
+            {
+                "label": "Роспотребнадзор: запрет продажи энергетических напитков несовершеннолетним",
+                "href": "https://zpp.rospotrebnadzor.ru/news/federal/548209"
             }
         ],
         "razbor": null,
@@ -166,8 +170,8 @@ window.SZ_TASKS = [
                 "href": "bzh-k-uroku.html"
             },
             {
-                "label": "МЧС России — официальные рекомендации по безопасности",
-                "href": "https://mchs.gov.ru/"
+                "label": "Национальный антитеррористический комитет: «Что такое вербовка?» — видеопамятка для подростков",
+                "href": "https://nac.gov.ru/main/list/view/01a13f2d-0e47-7565-87ac-edc147afa972/view/01a207cf-6bdf-796b-a7ca-2024f542e929"
             }
         ],
         "razbor": null,
