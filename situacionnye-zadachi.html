@@ -18,7 +18,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="landscape-fix.css">
-<meta name="description" content="Ситуационные задачи по курсу БЖ: условие, вопросы, срок сдачи, форма ответа и архив разборов лучших решений. 8–11 классы.">
+<meta name="description" content="Ситуационные задачи по курсу БЖ: актуальные задания и архив ситуаций прошлых учебных периодов.">
     <title>Ситуационные задачи | Ученикам | Дёмин А.Ю.</title>
     <!-- Фавиконки для всех устройств -->
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -1040,6 +1040,24 @@
             .sz-h { font-size: 1.3rem; }
         }
         @media (prefers-reduced-motion: reduce) { .sz-btn { transition: none; } }
+        .sz-archive-intro { max-width: 70rem; color: var(--color-text-secondary); margin-top: -.25rem; }
+        .sz-archive-tools { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(145px, 1fr)); gap: .75rem; padding: 1rem; margin: .8rem 0; border: 1px solid #DDE3EA; border-radius: 12px; background: var(--color-surface, #F5F7FA); }
+        .sz-archive-tools label { display: grid; gap: .35rem; color: var(--color-primary); font-weight: 700; font-size: .92rem; }
+        .sz-archive-tools input, .sz-archive-tools select { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid #B9C7D6; border-radius: 8px; padding: .65rem .7rem; background: #fff; color: #263746; font: inherit; }
+        .sz-archive-tools input:focus, .sz-archive-tools select:focus { outline: 3px solid rgba(0,61,122,.18); border-color: var(--color-primary); }
+        .sz-archive-count { margin: .5rem 0 .8rem; color: var(--color-text-secondary); font-size: .92rem; }
+        .sz-arch { overflow: hidden; }
+        .sz-arch details > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+        .sz-arch details > summary::-webkit-details-marker { display: none; }
+        .sz-arch details > summary:after { content: '＋ Открыть задание'; color: var(--color-primary); font-weight: 700; font-size: .9rem; }
+        .sz-arch details[open] > summary:after { content: '− Свернуть задание'; }
+        .sz-arch-body { padding-top: .8rem; }
+        .sz-arch-meta { color: var(--color-text-secondary); font-size: .9rem; margin: .25rem 0 .6rem; }
+        .sz-arch-scene { background: #F5F9FF; border-left: 5px solid var(--color-primary); border-radius: 0 8px 8px 0; padding: .8rem 1rem; margin: .6rem 0; }
+        .sz-arch-scene p { margin: 0 0 .55rem; }
+        .sz-arch-scene p:last-child { margin-bottom: 0; }
+        @media (max-width: 760px) { .sz-archive-tools { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .sz-archive-tools { grid-template-columns: 1fr; } }
 </style>
     <style id="red-nav-buttons">
         /* Кнопки переходов: при наведении и нажатии становятся красными, как на странице «Ученикам» */
@@ -1353,7 +1371,7 @@
         <div class="sz-scope">
         <p class="sz-back"><a href="uchenikam.html">← Ученикам</a></p>
         <h2 class="page-title">🧩 Ситуационные задачи</h2>
-        <p class="page-subtitle">Разбери реальную ситуацию и объясни, как бы ты поступил. Задача даётся к каждому тематическому блоку курса БЖ.</p>
+        <p class="page-subtitle">Разбери реальную ситуацию и объясни, как бы ты поступил. Актуальные задания размещены выше, а завершённые собраны в архиве.</p>
         <p class="sz-note"><strong>Важно:</strong> в форме не пиши фамилию и имя: достаточно личного кода, 5 цифр с твоей карточки. Разбор лучших решений публикуется без фамилий и без кодов. Подробнее в <a href="privacy-policy.html">политике конфиденциальности</a>.</p>
 
         <h3 class="sz-h">Актуальная задача</h3>
@@ -1369,7 +1387,23 @@
         </ol>
         <p>Все задания со сроками по классам собраны на странице <a href="domashnie-zadaniya.html">«Домашние задания»</a>. Есть вопрос по задаче? <a href="https://forms.yandex.ru/u/6abad8b990fa7b52b23a631b/" target="_blank" rel="noopener">Задай его учителю</a>.</p>
 
-        <h3 class="sz-h">Архив разборов</h3>
+        <h3 class="sz-h">Архив ситуационных задач</h3>
+        <p class="sz-archive-intro">Здесь собраны задания прошлых учебных периодов. Можно открыть условие, вопросы, подсказку и материалы, а также посмотреть опубликованный разбор.</p>
+        <div class="sz-archive-tools" aria-label="Фильтры архива">
+            <label>Поиск по названию или теме
+                <input id="szArchiveSearch" type="search" placeholder="Например, дорожная безопасность" autocomplete="off">
+            </label>
+            <label>Класс
+                <select id="szArchiveClass"><option value="">Все классы</option></select>
+            </label>
+            <label>Учебный год
+                <select id="szArchiveYear"><option value="">Все учебные годы</option></select>
+            </label>
+            <label>Тематический блок
+                <select id="szArchiveBlock"><option value="">Все темы</option></select>
+            </label>
+        </div>
+        <p id="szArchiveCount" class="sz-archive-count" aria-live="polite"></p>
         <div id="szArchive"><p>Загружаем архив…</p></div>
 
         <p class="sz-links"><a class="sz-btn sz-btn-alt" href="uchenikam.html">Вернуться в раздел «Ученикам»</a> <a class="sz-btn sz-btn-alt" href="domashnie-zadaniya.html">Домашние задания</a></p>
@@ -1772,32 +1806,103 @@ document.addEventListener('click', function(event) {
     }
 
     clear(boxR);
-    if (!archive.length) {
-        var last = null;
-        active.forEach(function (z) { (z.classes || []).forEach(function (c) { var d = parseDate(c.due); if (d && (!last || d > last)) { last = d; } }); });
-        var e2 = el('div', 'sz-empty');
-        e2.appendChild(el('p', '', last
-            ? 'Архив пока пуст. Разбор лучших решений первой задачи появится здесь после окончания срока сдачи (' + dateText(last) + '). Фамилии и личные коды в разборе не публикуются.'
-            : 'Архив пока пуст. Разбор лучших решений появится здесь после окончания срока сдачи. Фамилии и личные коды в разборе не публикуются.'));
-        boxR.appendChild(e2);
-    } else {
-        archive.forEach(function (z) {
-            var c = el('article', 'sz-arch');
-            var b = el('div', 'sz-badges');
-            b.appendChild(el('span', 'sz-badge sz-badge-bzh', z.course || 'БЖ'));
-            if (z.block) { b.appendChild(el('span', 'sz-badge', 'Блок: ' + z.block)); }
-            c.appendChild(b);
-            c.appendChild(el('h4', '', '«' + z.title + '»'));
-            var r = z.razbor;
-            if (!r) { c.appendChild(el('p', '', 'Разбор готовится.')); }
-            else {
-                if (r.intro) { c.appendChild(el('p', '', r.intro)); }
-                if (r.points && r.points.length) { c.appendChild(list('ul', r.points, 'sz-list')); }
-                (r.quotes || []).forEach(function (q) { c.appendChild(el('blockquote', 'sz-quote', q)); });
-            }
-            boxR.appendChild(c);
+    var searchInput = document.getElementById('szArchiveSearch');
+    var classSelect = document.getElementById('szArchiveClass');
+    var yearSelect = document.getElementById('szArchiveYear');
+    var blockSelect = document.getElementById('szArchiveBlock');
+    var countLabel = document.getElementById('szArchiveCount');
+
+    function addOptions(select, values) {
+        values.sort().forEach(function (v) {
+            var op = el('option', '', v); op.value = v; select.appendChild(op);
         });
     }
+    var archiveClasses = [], archiveYears = [], archiveBlocks = [];
+    archive.forEach(function (z) {
+        (z.classes || []).forEach(function (c) { if (archiveClasses.indexOf(String(c.cl)) < 0) archiveClasses.push(String(c.cl)); });
+        var yr = z.schoolYear || 'Учебный год не указан';
+        if (archiveYears.indexOf(yr) < 0) archiveYears.push(yr);
+        if (z.block && archiveBlocks.indexOf(z.block) < 0) archiveBlocks.push(z.block);
+    });
+    addOptions(classSelect, archiveClasses);
+    addOptions(yearSelect, archiveYears);
+    addOptions(blockSelect, archiveBlocks);
+
+    function appendArchivedTask(z) {
+        var card = el('article', 'sz-arch');
+        var details = el('details');
+        var summary = el('summary');
+        var heading = el('div');
+        var badges = el('div', 'sz-badges');
+        badges.appendChild(el('span', 'sz-badge sz-badge-bzh', z.course || 'БЖ'));
+        if (z.block) badges.appendChild(el('span', 'sz-badge', 'Блок: ' + z.block));
+        heading.appendChild(badges);
+        heading.appendChild(el('h4', '', '«' + z.title + '»'));
+        summary.appendChild(heading);
+        details.appendChild(summary);
+        var body = el('div', 'sz-arch-body');
+        var meta = [];
+        if (z.schoolYear) meta.push('Учебный год: ' + z.schoolYear);
+        var cls = (z.classes || []).map(function (c) { return c.cl + ' класс'; });
+        if (cls.length) meta.push('Классы: ' + cls.join(', '));
+        if (z.archivedAt) meta.push('В архиве с: ' + z.archivedAt);
+        if (meta.length) body.appendChild(el('p', 'sz-arch-meta', meta.join(' · ')));
+
+        body.appendChild(el('h4', 'sz-h3', 'Ситуация'));
+        var scene = el('div', 'sz-arch-scene');
+        (z.scene || []).forEach(function (p) { scene.appendChild(el('p', '', p)); });
+        body.appendChild(scene);
+        var baseQ = z.base || [], extraQ = z.extra || [];
+        if (baseQ.length) { body.appendChild(el('h4', 'sz-h3', 'Обязательные вопросы')); body.appendChild(list('ol', baseQ, 'sz-q')); }
+        if (extraQ.length) { body.appendChild(el('h4', 'sz-h3', 'Вопросы по желанию')); body.appendChild(list('ol', extraQ, 'sz-q', baseQ.length + 1)); }
+        if (z.hint) {
+            var hint = el('details', 'sz-hint'); hint.appendChild(el('summary', '', 'Подсказка'));
+            hint.appendChild(el('p', '', z.hint)); body.appendChild(hint);
+        }
+        if (z.criteria && z.criteria.length) { body.appendChild(el('h4', 'sz-h3', 'По чему проверялся ответ')); body.appendChild(list('ul', z.criteria, 'sz-list')); }
+        if (z.materials && z.materials.length) {
+            body.appendChild(el('h4', 'sz-h3', 'Материалы для подготовки'));
+            var materials = el('ul', 'sz-list');
+            z.materials.forEach(function (m) {
+                var li = el('li'), a = el('a', '', m.label); a.href = m.href;
+                if (/^https?:/.test(m.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+                li.appendChild(a); materials.appendChild(li);
+            });
+            body.appendChild(materials);
+        }
+        var r = z.razbor;
+        body.appendChild(el('h4', 'sz-h3', 'Разбор')); 
+        if (!r) body.appendChild(el('p', '', 'Разбор этой задачи пока не опубликован.'));
+        else {
+            if (r.intro) body.appendChild(el('p', '', r.intro));
+            if (r.points && r.points.length) body.appendChild(list('ul', r.points, 'sz-list'));
+            (r.quotes || []).forEach(function (q) { body.appendChild(el('blockquote', 'sz-quote', q)); });
+        }
+        details.appendChild(body); card.appendChild(details); boxR.appendChild(card);
+    }
+
+    function renderArchive() {
+        clear(boxR);
+        var query = (searchInput.value || '').toLowerCase().trim();
+        var selectedClass = classSelect.value, selectedYear = yearSelect.value, selectedBlock = blockSelect.value;
+        var filtered = archive.filter(function (z) {
+            var searchable = [z.title, z.block, z.course, z.code].concat(z.scene || []).join(' ').toLowerCase();
+            var classMatch = !selectedClass || (z.classes || []).some(function (c) { return String(c.cl) === selectedClass; });
+            return classMatch && (!selectedYear || (z.schoolYear || 'Учебный год не указан') === selectedYear)
+                && (!selectedBlock || z.block === selectedBlock) && (!query || searchable.indexOf(query) >= 0);
+        });
+        countLabel.textContent = 'Найдено задач: ' + filtered.length + ' из ' + archive.length;
+        if (!filtered.length) {
+            var empty = el('div', 'sz-empty');
+            empty.appendChild(el('p', '', archive.length ? 'По выбранным фильтрам ничего не найдено. Измени запрос или сбрось фильтры.' : 'Архив пока пуст. Когда задача завершится, измени её status на «archive» в файле sz-zadachi.js — она появится здесь автоматически.'));
+            boxR.appendChild(empty); return;
+        }
+        filtered.forEach(appendArchivedTask);
+    }
+    [searchInput, classSelect, yearSelect, blockSelect].forEach(function (control) {
+        control.addEventListener(control === searchInput ? 'input' : 'change', renderArchive);
+    });
+    renderArchive();
 })();
 </script>
 <script src="landscape-fix.js"></script>
